@@ -45,6 +45,23 @@ public class Main {
         IO.println("4. Prejuízo Total: " + analyzer.calculateTotalLoss());
         IO.println("5. Fraudes por Tipo:");
         analyzer.calculateFraudsByTransactionType().forEach((a, b) -> System.out.println(a + " " + b));
+
+        System.out.println("-------------------------tarefa/06-benchmark-------------------------");
+        TransactionRepository t;
+        long ini, fim;
+        
+        t = new TransactionListRepositoryImpl(lista50k);
+        ini = System.nanoTime();
+        t.findByCustomerName("C1868032458").ifPresentOrElse(IO::println, () -> IO.println("Customer não encontrado"));
+        fim = System.nanoTime();
+        IO.println("Tempo total da busca com List: " + (fim - ini) + "ms");
+
+        t = new TransactionMapRepositoryImpl(lista50k);
+        ini = System.nanoTime();
+        t.findByCustomerName("C1868032458").ifPresentOrElse(IO::println, () -> IO.println("Customer não encontrado"));
+        fim = System.nanoTime();
+        IO.println("Tempo total da busca com Map: " + (fim - ini) + "ms");
+
     }
 
 }
