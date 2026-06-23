@@ -49,7 +49,7 @@ public class Main {
         System.out.println("-------------------------tarefa/06-benchmark-------------------------");
         TransactionRepository t;
         long ini, fim;
-        
+
         t = new TransactionListRepositoryImpl(lista50k);
         ini = System.nanoTime();
         t.findByCustomerName("C1868032458").ifPresentOrElse(IO::println, () -> IO.println("Customer não encontrado"));
