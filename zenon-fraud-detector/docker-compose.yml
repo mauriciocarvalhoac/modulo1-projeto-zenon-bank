@@ -1,0 +1,15 @@
+services:
+  db.frauds:
+    image: mysql:9
+    restart: always
+    environment:
+      MYSQL_DATABASE: frauds
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql.frauds:/var/lib/mysql
+
+volumes:
+  #  postgres_data:
+  mysql.frauds:
